@@ -1,10 +1,11 @@
-using ServiceA.Data;
+﻿using ServiceA.Data;
 using Microsoft.EntityFrameworkCore;
-using ServiceA;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Register DbContext
+// Bind explicitly to the same port used by the gateway downstream config
+builder.WebHost.UseUrls("http://127.0.0.1:7030");
+
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 
@@ -13,19 +14,20 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI(); // You can customize the path if needed
+    app.UseSwaggerUI();
 }
-app.RegisterWithConsul(app.Lifetime, app.Configuration);
 
+// Keep HTTPS redirection disabled for local gateway HTTP routing
+// app.UseHttpsRedirection();
 
-app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
 
-// Add health check endpoint
+// Health check endpoint for liveness
 app.MapGet("/health", () => "Healthy");
 
 app.Run();

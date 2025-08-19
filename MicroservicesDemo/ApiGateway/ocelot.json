@@ -1,0 +1,22 @@
+{
+  "Routes": [
+    {
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "127.0.0.1", "Port": 7030 }],
+      "DownstreamPathTemplate": "/api/products",
+      "UpstreamPathTemplate": "/a/products",
+      "UpstreamHttpMethod": ["GET", "POST"]
+    },
+    {
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "127.0.0.1", "Port": 7007 }],
+      "DownstreamPathTemplate": "/api/items",
+      "UpstreamPathTemplate": "/b/items",
+      "UpstreamHttpMethod": ["GET", "POST"]
+    }
+  ],
+  "GlobalConfiguration": {
+
+    "BaseUrl": "http://localhost:7000"
+  }
+}

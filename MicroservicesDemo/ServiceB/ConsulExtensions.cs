@@ -6,7 +6,7 @@ namespace ServiceB
     {
         public static void RegisterWithConsul(this IApplicationBuilder app, IHostApplicationLifetime lifetime, IConfiguration config)
         {
-            var consulClient = new ConsulClient(c => c.Address = new Uri("http://localhost:8500"));
+            var consulClient = new ConsulClient(c => c.Address = new Uri("http://127.0.0.1:8500"));
             var registration = new AgentServiceRegistration()
             {
                 ID = config["Service:Id"],
